@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>People — Employee Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#" aria-label="People home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <path d="M18 5.5 29 11.75v12.5L18 30.5 7 24.25v-12.5L18 5.5Z" stroke="currentColor" stroke-width="2.5"/>
+            <circle cx="18" cy="15" r="3.1" fill="currentColor"/>
+            <path d="M11.8 24c.7-3 2.8-4.6 6.2-4.6s5.5 1.6 6.2 4.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>people<span class="brand-period">.</span></span>
+      </a>
+
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="navigation">
+        <a class="nav-link" href="#overview">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+          Overview
+        </a>
+        <a class="nav-link active" href="#employees" aria-current="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.25"/><path d="M3.5 19c.4-3.1 2.2-4.7 5.5-4.7s5.1 1.6 5.5 4.7M16 5.2a3.1 3.1 0 0 1 0 5.9M17 14.5c2.2.4 3.4 1.9 3.6 4.5"/></svg>
+          Employees
+          <span class="nav-count" id="sidebar-count">05</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-note">
+          <span class="note-icon" aria-hidden="true">✦</span>
+          <p>Small team,<br><strong>big things.</strong></p>
+          <span class="note-dots" aria-hidden="true">•••</span>
+        </div>
+        <div class="profile">
+          <div class="profile-avatar" aria-hidden="true">JD</div>
+          <div class="profile-copy">
+            <strong>Jordan Davis</strong>
+            <span>Workspace admin</span>
+          </div>
+          <span class="profile-menu" aria-hidden="true">•••</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>Workspace</span><span class="crumb-divider">/</span><strong>Employees</strong></div>
+        <div class="topbar-right">
+          <span class="today-label" id="today-label"></span>
+          <div class="topbar-avatar" aria-label="Jordan Davis">JD</div>
+        </div>
+      </header>
+
+      <div class="page-content" id="employees">
+        <section class="page-heading" aria-labelledby="page-title">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span> PEOPLE DIRECTORY</div>
+            <h1 id="page-title">Your people<span class="heading-period">.</span></h1>
+            <p class="page-subtitle">A little space for the people who make it all happen.</p>
+          </div>
+          <a class="text-link" href="#add-employee">
+            <span aria-hidden="true">＋</span> Add a teammate
+          </a>
+        </section>
+
+        <section class="summary-card" aria-label="Employee summary">
+          <div class="summary-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.4-3.1 2.2-4.7 5.5-4.7s5.1 1.6 5.5 4.7M16 5.2a3.1 3.1 0 0 1 0 5.9M17 14.5c2.2.4 3.4 1.9 3.6 4.5"/></svg>
+          </div>
+          <div class="summary-copy">
+            <span class="summary-label">TOTAL TEAM</span>
+            <div class="summary-number"><strong id="employee-count">0</strong><span>people making moves</span></div>
+          </div>
+          <div class="summary-decoration" aria-hidden="true">
+            <span class="decorative-avatar avatar-lilac">AM</span>
+            <span class="decorative-avatar avatar-peach">NW</span>
+            <span class="decorative-avatar avatar-mint">SC</span>
+            <span class="avatar-more">+</span>
+          </div>
+          <span class="summary-sparkle" aria-hidden="true">✳</span>
+        </section>
+
+        <section class="directory-panel" aria-labelledby="directory-title">
+          <div class="panel-heading">
+            <div>
+              <h2 id="directory-title">The directory</h2>
+              <p>Get to know the team, one name at a time.</p>
+            </div>
+            <span class="directory-badge"><span></span> All teammates</span>
+          </div>
+
+          <div class="toolbar">
+            <label class="search-box" for="search-input">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.3 4.3"/></svg>
+              <input id="search-input" type="search" placeholder="Search by name..." autocomplete="off">
+              <kbd>/</kbd>
+            </label>
+            <label class="filter-box" for="department-filter">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10m-7 6h4"/></svg>
+              <select id="department-filter" aria-label="Filter by department">
+                <option value="">All departments</option>
+              </select>
+              <span class="select-chevron" aria-hidden="true">⌄</span>
+            </label>
+            <button class="clear-filters" id="clear-filters" type="button">Clear filters</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">NAME</th>
+                  <th scope="col">ROLE</th>
+                  <th scope="col">DEPARTMENT</th>
+                  <th scope="col">EMAIL</th>
+                  <th scope="col"><span class="visually-hidden">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody id="employee-list"></tbody>
+            </table>
+            <div class="empty-state" id="empty-state" hidden>
+              <span class="empty-icon" aria-hidden="true">⌕</span>
+              <strong>No teammates found</strong>
+              <span>Try another name or department.</span>
+            </div>
+          </div>
+          <div class="table-footer">
+            <span id="results-label"></span>
+            <span>Made for good work <span class="footer-heart" aria-hidden="true">♥</span></span>
+          </div>
+        </section>
+
+        <section class="add-panel" id="add-employee" aria-labelledby="add-title">
+          <div class="add-heading">
+            <div class="add-heading-icon" aria-hidden="true">＋</div>
+            <div>
+              <h2 id="add-title">A new face?</h2>
+              <p>Add someone wonderful to the team.</p>
+            </div>
+          </div>
+          <form id="employee-form" novalidate>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="employee-name">Full name <span>*</span></label>
+                <input id="employee-name" name="name" type="text" placeholder="e.g. Alex Morgan" autocomplete="name" minlength="2" maxlength="60" required>
+                <small class="field-error" id="name-error"></small>
+              </div>
+              <div class="form-field">
+                <label for="employee-email">Work email <span>*</span></label>
+                <input id="employee-email" name="email" type="email" placeholder="alex@company.com" autocomplete="email" maxlength="254" required>
+                <small class="field-error" id="email-error"></small>
+              </div>
+              <div class="form-field">
+                <label for="employee-role">Job title <span>*</span></label>
+                <input id="employee-role" name="role" type="text" placeholder="e.g. Product Designer" maxlength="60" required>
+                <small class="field-error" id="role-error"></small>
+              </div>
+              <div class="form-field">
+                <label for="employee-department">Department <span>*</span></label>
+                <select id="employee-department" name="department" required>
+                  <option value="" disabled selected>Choose a department</option>
+                </select>
+                <small class="field-error" id="department-error"></small>
+              </div>
+            </div>
+            <div class="form-actions">
+              <p><span aria-hidden="true">✦</span> All fields are required</p>
+              <button class="submit-button" type="submit">Add teammate <span aria-hidden="true">↗</span></button>
+            </div>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <footer class="page-footer">
+          <span>People first. Always.</span>
+          <span>Teamwork makes the dream work <span aria-hidden="true">✳</span></span>
+        </footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
