@@ -402,6 +402,17 @@ h1 {
   gap: 6px;
 }
 
+.summary-divider {
+  width: 1px;
+  height: 39px;
+  margin: 0 3px;
+  background: #e2def3;
+}
+
+.salary-summary .summary-number strong {
+  font-size: 24px;
+}
+
 .summary-label {
   color: #9290a6;
   font-size: 9px;
@@ -650,7 +661,7 @@ kbd {
 
 table {
   width: 100%;
-  min-width: 650px;
+  min-width: 810px;
   border-collapse: collapse;
   text-align: left;
 }
@@ -752,6 +763,36 @@ tbody tr:hover {
   color: #6d5ac6;
 }
 
+.salary-cell {
+  color: #556174;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.row-actions {
+  white-space: nowrap;
+}
+
+.edit-button,
+.cancel-button {
+  min-height: 29px;
+  padding: 0 9px;
+  border: 1px solid #e8e4f6;
+  border-radius: 6px;
+  background: #fff;
+  color: #7765c8;
+  font-size: 9px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 130ms ease, border-color 130ms ease;
+}
+
+.edit-button:hover,
+.cancel-button:hover {
+  border-color: #d7d0f0;
+  background: #f8f6ff;
+}
+
 .delete-button {
   width: 29px;
   height: 29px;
@@ -844,7 +885,7 @@ tbody tr:hover {
 
 .form-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 12px;
 }
 
@@ -967,6 +1008,78 @@ tbody tr:hover {
   margin-top: 10px;
 }
 
+.form-status.error {
+  color: #b95d64;
+}
+
+.edit-dialog {
+  width: min(660px, calc(100% - 28px));
+  max-height: min(90vh, 760px);
+  padding: 25px;
+  border: 1px solid #e9e5f5;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 24px 80px rgba(27, 33, 54, .22);
+}
+
+.edit-dialog::backdrop {
+  background: rgba(31, 36, 53, .42);
+  backdrop-filter: blur(2px);
+}
+
+.edit-dialog-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.edit-dialog-heading h2 {
+  margin-bottom: 5px;
+  font-size: 18px;
+}
+
+.edit-dialog-heading p {
+  margin-bottom: 0;
+  color: #929baa;
+  font-size: 10px;
+}
+
+.dialog-close {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 6px;
+  background: #f5f6f9;
+  color: #788294;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.edit-form-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.edit-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  margin-top: 17px;
+}
+
+.edit-dialog-actions .submit-button,
+.edit-dialog-actions .cancel-button {
+  width: auto;
+  min-width: 100px;
+  min-height: 35px;
+}
+
+.cancel-button {
+  border-color: #e8ecf1;
+  color: #738092;
+}
+
 .form-status.success {
   color: #478464;
 }
@@ -1013,7 +1126,7 @@ tbody tr:hover {
     margin-left: 205px;
   }
 
-  .form-grid {
+  .form-grid:not(.edit-form-grid) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     row-gap: 13px;
   }
@@ -1106,6 +1219,10 @@ tbody tr:hover {
   .summary-card {
     min-height: 100px;
     padding: 18px;
+  }
+
+  .summary-divider {
+    margin: 0;
   }
 
   .summary-decoration {
@@ -1210,7 +1327,15 @@ tbody tr:hover {
   }
 
   .summary-decoration {
-    padding-right: 8px;
+    display: none;
+  }
+
+  .summary-divider {
+    height: 34px;
+  }
+
+  .salary-summary .summary-number strong {
+    font-size: 20px;
   }
 
   .decorative-avatar,
@@ -1281,8 +1406,13 @@ tbody tr:hover {
     padding: 17px 14px 14px;
   }
 
-  .form-grid {
+  .form-grid,
+  .edit-form-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .edit-dialog {
+    padding: 19px 15px;
   }
 
   .form-actions {
