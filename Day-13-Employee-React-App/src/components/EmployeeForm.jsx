@@ -1,12 +1,13 @@
 import { useState } from "react";
 
-function EmployeeForm({ departments, onAddEmployee }) {
+function EmployeeForm({ departments, onAddEmployee, onSuccess }) {
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
     const [department, setDepartment] = useState(departments[0] ?? "");
     const [error, setError] = useState("");
+    const [submitting, setSubmitting] = useState(false);
 
-    function handleSubmit(event) {
+    async function handleSubmit(event) {
         event.preventDefault();
 
         const normalizedName = name.trim().replace(/\s+/g, " ");
@@ -17,17 +18,24 @@ function EmployeeForm({ departments, onAddEmployee }) {
             return;
         }
 
-        const added = onAddEmployee({
-            name: normalizedName,
-            email: normalizedEmail,
-            department
-        });
-
-        if (added) {
+        setError("");
+        setSubmitting(true);
+        try {
+            const createdEmployee = await onAddEmployee({
+                name: normalizedName,
+                email: normalizedEmail,
+                department
+            });
             setName("");
             setEmail("");
             setDepartment(departments[0] ?? "");
-            setError("");
+            onSuccess?.(createdEmployee);
+        } catch (submitError) {
+            setError(submitError instanceof Error
+                ? submitError.message
+                : "The employee could not be added.");
+        } finally {
+            setSubmitting(false);
         }
     }
 
@@ -51,7 +59,6 @@ function EmployeeForm({ departments, onAddEmployee }) {
                         value={name}
                         onChange={event => {
                             setName(event.target.value);
-                            setError("");
                         }}
                     />
                 </label>
@@ -79,8 +86,8 @@ function EmployeeForm({ departments, onAddEmployee }) {
                         ))}
                     </select>
                 </label>
-                <button className="primary-button add-button" type="submit">
-                    <span aria-hidden="true">＋</span> Add employee
+                <button className="primary-button add-button" type="submit" disabled={submitting}>
+                    <span aria-hidden="true">＋</span> {submitting ? "Adding..." : "Add employee"}
                 </button>
             </div>
             {error && <p className="form-error" role="alert">{error}</p>}
