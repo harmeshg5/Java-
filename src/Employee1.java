@@ -67,7 +67,4 @@ class Employee1 {
                 .filter(name -> name.length() > 3)
                 .orElse("Default Name");
     }
-
-
-
 }

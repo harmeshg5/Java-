@@ -18,6 +18,10 @@ Java_Basic
 │   ├── StreamExercises.java
 │   ├── OptionalExercises.java
 │   └── ExceptionExercises.java
+├── Day5_Task/
+│   ├── Student.java
+│   ├── StudentReportApp.java
+│   └── students.csv
 ├── dsa/
 │   ├── MoveZeroes.java
 │   └── BestTimeToBuySellStock.java
@@ -50,7 +54,7 @@ Java_Basic
 ## Compile
 
 ```bash
-javac -d out src/*.java dsa/*.java
+javac -d out src/*.java dsa/*.java Day5_Task/*.java
 ```
 
 ## Run Examples
@@ -64,3 +68,29 @@ java -cp out ExceptionExercises
 java -cp out MoveZeroes
 java -cp out BestTimeToBuySellStock
 ```
+
+## Day 5 Student Grade Report
+
+Run the CSV-based student report from the project root:
+
+```bash
+javac -d out Day5_Task/*.java
+java -cp out Day5_Task.StudentReportApp
+```
+
+By default, the application reads `Day5_Task/students.csv` and writes
+`report.txt` in the project root. Provide optional input and report paths as
+arguments to use different files:
+
+```bash
+java -cp out Day5_Task.StudentReportApp input.csv report.txt
+```
+
+The CSV requires the header `studentId,name,marks`. Marks must be numeric and
+between 0 and 100. Grades are A (90-100), B (80-89.99), C (70-79.99),
+D (60-69.99), and F (below 60). The report and console output include every
+student, average marks, topper, lowest-scoring student, students scoring above
+75, marks-descending order, pass/fail counts (pass is 60 or above), and grade
+counts. Invalid data rows are logged and skipped; the report includes how many
+rows were skipped. Processing errors are reported in the console and logged
+to `student-processing.log` in the project root.

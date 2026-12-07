@@ -1,6 +1,6 @@
 import java.math.BigDecimal;
 
-public class EmployeeModal {
+public class EmployeeEntity {
 
     private long id;
     private String name;
@@ -8,14 +8,18 @@ public class EmployeeModal {
     private String department;
     private BigDecimal salary;
 
-    public EmployeeModal(String name, String email, String department, BigDecimal salary) {
+    public EmployeeEntity(){
+
+    }
+
+    public EmployeeEntity(String name, String email, String department, BigDecimal salary) {
         this.name = name;
         this.email = email;
         this.department = department;
         this.salary = salary;
     }
 
-    public EmployeeModal(long id, String name, String email, String department, BigDecimal salary) {
+    public EmployeeEntity(long id, String name, String email, String department, BigDecimal salary) {
         this.id = id;
         this.name = name;
         this.email = email;

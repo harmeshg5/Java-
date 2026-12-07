@@ -253,12 +253,6 @@ static {
             System.out.println("Average salary: " + averageSalaryByDepartment);
             System.out.println("Highest-paid employee: " + highestPaidEmployeeByDepartment.orElse(null));
         }
-
-
-
-
     }
-
-
 }
 
